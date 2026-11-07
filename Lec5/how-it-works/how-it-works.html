@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How It Works</title>
+<style>
+    :root {
+        --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #d9d9d4;
+        --users: #2f6fde; --posts: #1f9d6b; --comments: #d9822b; --danger: #c8443a;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #151515; --card: #1f1f1f; --text: #ececea; --muted: #9a9a95; --line: #3a3a37;
+            --users: #6b9cf0; --posts: #4cc497; --comments: #f0a45a; --danger: #ef6b60;
+        }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+        font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1 { font-size: 28px; margin: 0 0 4px; }
+    h2 { font-size: 19px; margin: 40px 0 6px; }
+    p.lead, p.note { color: var(--muted); margin: 0 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+    svg { width: 100%; height: auto; display: block; }
+    code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+    .stat b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .stat.users b { color: var(--users); } .stat.posts b { color: var(--posts); } .stat.comments b { color: var(--comments); }
+
+    /* ER diagram */
+    .ent rect.box { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .ent text { fill: var(--text); font: 13px ui-monospace, Menlo, monospace; }
+    .ent text.type { fill: var(--muted); }
+    .ent text.title { fill: #fff; font: 600 14px -apple-system, sans-serif; }
+    .ent.users rect.head { fill: var(--users); }
+    .ent.posts rect.head { fill: var(--posts); }
+    .ent.comments rect.head { fill: var(--comments); }
+    .ent text.ref { fill: var(--muted); }
+    .rel { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+    .rel-label { fill: var(--text); font: 12px -apple-system, sans-serif; }
+    .rel-label.muted { fill: var(--muted); }
+    marker path { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+
+    /* flow diagrams */
+    .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .flow .card h3 { margin: 0 0 10px; font-size: 15px; }
+    .step { --dot: var(--line); position: relative; padding: 4px 0 4px 18px; margin: 0 0 8px; font-size: 14px; }
+    .step::before { content: ""; position: absolute; left: 2px; top: 11px; width: 8px; height: 8px;
+        border-radius: 50%; background: var(--dot); }
+    .step.users { --dot: var(--users); } .step.posts { --dot: var(--posts); }
+    .step.comments { --dot: var(--comments); } .step.danger { --dot: var(--danger); }
+    .arrow { color: var(--muted); padding-left: 2px; margin: -4px 0 4px; font-size: 13px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; }
+    .table-wrap { overflow-x: auto; }
+    .m { font: 600 12px ui-monospace, Menlo, monospace; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+    <h1>How it works</h1>
+    <p class="lead">Express + MongoDB API with three resources: users write posts, users write comments, and comments belong to posts.</p>
+
+    <div class="stats">
+        <div class="stat users"><b>{{users}}</b><span>users</span></div>
+        <div class="stat posts"><b>{{posts}}</b><span>posts</span></div>
+        <div class="stat comments"><b>{{comments}}</b><span>comments</span></div>
+    </div>
+
+    <h2>Schema relations</h2>
+    <p class="note">Each line is one-to-many: the bar is the "one" side, the fork is the "many" side. References are stored on both sides (<code>author</code> on the child, an id array on the parent) except comments → users, which only stores <code>author</code>.</p>
+    <div class="card">
+        <svg viewBox="0 0 880 560" role="img" aria-label="Entity relationship diagram of users, posts and comments">
+            <defs>
+                <marker id="many" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M2 7 L14 1 M2 7 L14 7 M2 7 L14 13"/>
+                </marker>
+                <marker id="one" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+                    <path d="M7 1 V13"/>
+                </marker>
+            </defs>
+
+            <!-- users -> posts -->
+            <path class="rel" d="M300 110 H580" marker-start="url(#one)" marker-end="url(#many)"/>
+            <text class="rel-label" x="440" y="100" text-anchor="middle">writes</text>
+            <text class="rel-label muted" x="440" y="128" text-anchor="middle">posts.author ↔ users.posts[]</text>
+
+            <!-- posts -> comments -->
+            <path class="rel" d="M710 232 V420 H570" marker-start="url(#one)" marker-end="url(#many)"/>
+            <text class="rel-label" x="718" y="300">has</text>
+            <text class="rel-label muted" x="718" y="318">comments.post ↔</text>
+            <text class="rel-label muted" x="718" y="334">posts.comments[]</text>
+
+            <!-- users -> comments -->
+            <path class="rel" d="M170 206 V420 H310" marker-start="url(#one)" marker-end="url(#many)"/>
+            <text class="rel-label" x="162" y="300" text-anchor="end">writes</text>
+            <text class="rel-label muted" x="162" y="318" text-anchor="end">comments.author</text>
+
+            <!-- users -->
+            <g class="ent users" transform="translate(40 30)">
+                <rect class="box" width="260" height="176" rx="8"/>
+                <rect class="head" width="260" height="36" rx="8"/><rect class="head" y="20" width="260" height="16"/>
+                <text class="title" x="14" y="23">users</text>
+                <text x="14" y="62">_id</text><text class="type" x="246" y="62" text-anchor="end">ObjectId</text>
+                <text x="14" y="88">fullName</text><text class="type" x="246" y="88" text-anchor="end">String</text>
+                <text x="14" y="114">age</text><text class="type" x="246" y="114" text-anchor="end">Number</text>
+                <text x="14" y="140">email</text><text class="type" x="246" y="140" text-anchor="end">String, unique</text>
+                <text x="14" y="166">posts</text><text class="ref" x="246" y="166" text-anchor="end">[→ posts]</text>
+            </g>
+
+            <!-- posts -->
+            <g class="ent posts" transform="translate(580 30)">
+                <rect class="box" width="260" height="202" rx="8"/>
+                <rect class="head" width="260" height="36" rx="8"/><rect class="head" y="20" width="260" height="16"/>
+                <text class="title" x="14" y="23">posts</text>
+                <text x="14" y="62">_id</text><text class="type" x="246" y="62" text-anchor="end">ObjectId</text>
+                <text x="14" y="88">title</text><text class="type" x="246" y="88" text-anchor="end">String</text>
+                <text x="14" y="114">desc</text><text class="type" x="246" y="114" text-anchor="end">String</text>
+                <text x="14" y="140">author</text><text class="ref" x="246" y="140" text-anchor="end">→ users</text>
+                <text x="14" y="166">comments</text><text class="ref" x="246" y="166" text-anchor="end">[→ comments]</text>
+                <text x="14" y="192">createdAt, updatedAt</text><text class="type" x="246" y="192" text-anchor="end">Date</text>
+            </g>
+
+            <!-- comments -->
+            <g class="ent comments" transform="translate(310 340)">
+                <rect class="box" width="260" height="176" rx="8"/>
+                <rect class="head" width="260" height="36" rx="8"/><rect class="head" y="20" width="260" height="16"/>
+                <text class="title" x="14" y="23">comments</text>
+                <text x="14" y="62">_id</text><text class="type" x="246" y="62" text-anchor="end">ObjectId</text>
+                <text x="14" y="88">content</text><text class="type" x="246" y="88" text-anchor="end">String</text>
+                <text x="14" y="114">author</text><text class="ref" x="246" y="114" text-anchor="end">→ users</text>
+                <text x="14" y="140">post</text><text class="ref" x="246" y="140" text-anchor="end">→ posts</text>
+                <text x="14" y="166">createdAt, updatedAt</text><text class="type" x="246" y="166" text-anchor="end">Date</text>
+            </g>
+        </svg>
+    </div>
+
+    <h2>What happens on write</h2>
+    <p class="note">Because ids are stored on both sides, every create and delete updates more than one collection.</p>
+    <div class="flow">
+        <div class="card">
+            <h3><span class="m">POST</span> /comments</h3>
+            <div class="step">Validate <code>content</code>, <code>author</code>, <code>post</code> ids</div>
+            <div class="arrow">↓</div>
+            <div class="step users">Check author exists in <b>users</b></div>
+            <div class="step posts">Check post exists in <b>posts</b></div>
+            <div class="arrow">↓</div>
+            <div class="step comments">Insert into <b>comments</b></div>
+            <div class="arrow">↓</div>
+            <div class="step posts"><code>$push</code> id into <code>posts.comments</code></div>
+        </div>
+        <div class="card">
+            <h3><span class="m">DELETE</span> /posts/:id</h3>
+            <div class="step danger">Delete the post</div>
+            <div class="arrow">↓</div>
+            <div class="step users"><code>$pull</code> id from author's <code>users.posts</code></div>
+            <div class="arrow">↓</div>
+            <div class="step comments">Delete all <b>comments</b> where <code>post</code> = id</div>
+        </div>
+        <div class="card">
+            <h3><span class="m">DELETE</span> /users/:id</h3>
+            <div class="step danger">Delete the user</div>
+            <div class="arrow">↓</div>
+            <div class="step posts"><code>$pull</code> user's comments from other <code>posts.comments</code></div>
+            <div class="arrow">↓</div>
+            <div class="step comments">Delete comments by user + comments on user's posts</div>
+            <div class="arrow">↓</div>
+            <div class="step posts">Delete all <b>posts</b> by user</div>
+        </div>
+    </div>
+
+    <h2>Endpoints</h2>
+    <div class="card table-wrap">
+        <table>
+            <thead><tr><th>Method</th><th>Path</th><th>Notes</th></tr></thead>
+            <tbody>
+                <tr><td><span class="m">GET</span></td><td><code>/users</code></td><td><code>?fullName ?ageFrom ?ageTo ?page ?limit</code>, populates posts</td></tr>
+                <tr><td><span class="m">POST</span></td><td><code>/users</code></td><td>body: <code>fullName, email, age</code></td></tr>
+                <tr><td><span class="m">GET/PUT/DELETE</span></td><td><code>/users/:id</code></td><td>delete cascades to posts + comments</td></tr>
+                <tr><td><span class="m">GET</span></td><td><code>/posts</code></td><td>populates author + comments (with comment author)</td></tr>
+                <tr><td><span class="m">POST</span></td><td><code>/posts</code></td><td>body: <code>title, desc, author</code></td></tr>
+                <tr><td><span class="m">GET/PUT/DELETE</span></td><td><code>/posts/:id</code></td><td>delete cascades to comments</td></tr>
+                <tr><td><span class="m">GET</span></td><td><code>/comments</code></td><td><code>?post ?author</code>, populates author + post title</td></tr>
+                <tr><td><span class="m">POST</span></td><td><code>/comments</code></td><td>body: <code>content, author, post</code></td></tr>
+                <tr><td><span class="m">GET/PUT/DELETE</span></td><td><code>/comments/:id</code></td><td>PUT only changes <code>content</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

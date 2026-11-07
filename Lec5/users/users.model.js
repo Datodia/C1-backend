@@ -14,6 +14,11 @@ const userSchema = new mongoose.Schema({
         require: true,
         unique: true,
         lowercase: true
+    },
+    posts: {
+        type: [mongoose.Schema.Types.ObjectId],
+        ref: 'posts',
+        default: []
     }
 })
 

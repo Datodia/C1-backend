@@ -1,15 +1,17 @@
 const express = require('express')
 const db = require('./config/db')
 const userRouter = require('./users/users.controller')
+const postRouter = require('./posts/posts.controller')
+const commentRouter = require('./comments/comments.controller')
+const howItWorksRouter = require('./how-it-works/how-it-works.controller')
 const app = express()
 
 app.use(express.json())
 
-app.get('/', (req, res) => {
-    res.send('hello world')
-})
-
 app.use('/users', userRouter)
+app.use('/posts', postRouter)
+app.use('/comments', commentRouter)
+app.use('/how-it-works', howItWorksRouter)
 
 db().then(() => {
     app.listen(3000, () => {
