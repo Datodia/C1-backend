@@ -1,4 +1,3 @@
-const { isValidObjectId } = require("mongoose")
 const postModel = require("./posts.model")
 const usersModel = require("../users/users.model")
 const commentsModel = require("../comments/comments.model")
@@ -15,12 +14,6 @@ exports.getAllPosts = async (req, res) => {
 }
 
 exports.createPost = async (req, res) => {
-    if(!req.body || !req.body?.title || !req.body?.desc || !req.body.author){
-        return res.status(400).json({
-            success: false,
-            message: "title desc and author is requied"
-        })
-    }
     const newPost = await postModel.create({
         title: req.body.title,
         desc: req.body.desc,
@@ -36,12 +29,6 @@ exports.createPost = async (req, res) => {
 
 exports.getPostById =  async (req, res) => {
     const id = req.params.id
-    if(!isValidObjectId(id)){
-        return res.status(400).json({
-            success: false,
-            message: "Wrong Id provided"
-        })
-    }
 
     const post = await postModel.findById(id)
         .populate('author', 'fullName')
@@ -55,12 +42,6 @@ exports.getPostById =  async (req, res) => {
 
 exports.deletePostById =  async (req, res) => {
     const id = req.params.id
-    if(!isValidObjectId(id)){
-        return res.status(400).json({
-            success: false,
-            message: "Wrong Id provided"
-        })
-    }
 
     const post = await postModel.findByIdAndDelete(id)
     await usersModel.findByIdAndUpdate(post.author, {
@@ -72,12 +53,6 @@ exports.deletePostById =  async (req, res) => {
 
 exports.updatePostById =  async (req, res) => {
     const id = req.params.id
-    if(!isValidObjectId(id)){
-        return res.status(400).json({
-            success: false,
-            message: "Wrong Id provided"
-        })
-    }
 
     const post = await postModel.findByIdAndUpdate(id, req.body, {new: true})
     res.json(post)

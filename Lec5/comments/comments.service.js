@@ -1,4 +1,3 @@
-const { isValidObjectId } = require("mongoose")
 const commentsModel = require("./comments.model")
 const postsModel = require("../posts/posts.model")
 const usersModel = require("../users/users.model")
@@ -21,20 +20,6 @@ exports.getAllComments = async (req, res) => {
 }
 
 exports.createComment = async (req, res) => {
-    if(!req.body || !req.body?.content || !req.body?.author || !req.body?.post){
-        return res.status(400).json({
-            success: false,
-            message: "content author and post is requied"
-        })
-    }
-
-    if(!isValidObjectId(req.body.author) || !isValidObjectId(req.body.post)){
-        return res.status(400).json({
-            success: false,
-            message: "Wrong Id provided"
-        })
-    }
-
     const [author, post] = await Promise.all([
         usersModel.exists({_id: req.body.author}),
         postsModel.exists({_id: req.body.post})
@@ -61,12 +46,6 @@ exports.createComment = async (req, res) => {
 
 exports.getCommentById = async (req, res) => {
     const id = req.params.id
-    if(!isValidObjectId(id)){
-        return res.status(400).json({
-            success: false,
-            message: "Wrong Id provided"
-        })
-    }
 
     const comment = await commentsModel.findById(id).populate('author', 'fullName')
     res.json(comment)
@@ -74,12 +53,6 @@ exports.getCommentById = async (req, res) => {
 
 exports.deleteCommentById = async (req, res) => {
     const id = req.params.id
-    if(!isValidObjectId(id)){
-        return res.status(400).json({
-            success: false,
-            message: "Wrong Id provided"
-        })
-    }
 
     const comment = await commentsModel.findByIdAndDelete(id)
     if(!comment){
@@ -97,15 +70,9 @@ exports.deleteCommentById = async (req, res) => {
 
 exports.updateCommentById = async (req, res) => {
     const id = req.params.id
-    if(!isValidObjectId(id)){
-        return res.status(400).json({
-            success: false,
-            message: "Wrong Id provided"
-        })
-    }
 
     const comment = await commentsModel.findByIdAndUpdate(id, {
-        content: req.body?.content
+        content: req.body.content
     }, {new: true})
     res.json(comment)
 }

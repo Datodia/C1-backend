@@ -1,4 +1,3 @@
-const { isValidObjectId } = require("mongoose")
 const usersModel = require("./users.model")
 const postsModel = require("../posts/posts.model")
 const commentsModel = require("../comments/comments.model")
@@ -43,12 +42,11 @@ exports.getAllUsers = async (req, res) => {
 }
 
 exports.createUser = async (req, res) => {
-    if(!req.body || !req.body?.fullName || !req.body?.email){
-        return res.status(400).json({
-            success: false,
-            message: "Fullanem and email is requied"
-        })
+    const existUser = await usersModel.findOne({email: req.body.email})
+    if(existUser){
+        return res.status(400).json({success: false, message: "user already exists"})
     }
+
     const newUser = await usersModel.create({
         fullName: req.body.fullName,
         age: req.body.age,
@@ -59,29 +57,15 @@ exports.createUser = async (req, res) => {
 }
 
 exports.getUserById =  async (req, res) => {
-    const id = req.params.id
-    if(!isValidObjectId(id)){
-        return res.status(400).json({
-            success: false,
-            message: "Wrong Id provided"
-        })
-    }
-
-    const user = await usersModel.findById(id)
+    const user = await usersModel.findById(req.params.id)
     res.json(user)
 }
 
 exports.deleteUserById =  async (req, res) => {
-    const id = req.params.id
-    if(!isValidObjectId(id)){
-        return res.status(400).json({
-            success: false,
-            message: "Wrong Id provided"
-        })
+    const user = await usersModel.findByIdAndDelete(req.params.id)
+    if(!user){
+        return res.status(404).json({success: false, message: "user not found"})
     }
-
-    const user = await usersModel.findByIdAndDelete(id)
-    // remove comments on user's posts + user's own comments (and unlink them from posts)
     const userComments = await commentsModel.find({author: user._id}).select('_id')
     await postsModel.updateMany(
         {comments: {$in: userComments.map(c => c._id)}},
@@ -93,14 +77,6 @@ exports.deleteUserById =  async (req, res) => {
 }
 
 exports.updateUserById =  async (req, res) => {
-    const id = req.params.id
-    if(!isValidObjectId(id)){
-        return res.status(400).json({
-            success: false,
-            message: "Wrong Id provided"
-        })
-    }
-
-    const user = await usersModel.findByIdAndUpdate(id, req.body, {new: true})
+    const user = await usersModel.findByIdAndUpdate(req.params.id, req.body, {new: true})
     res.json(user)
 }
