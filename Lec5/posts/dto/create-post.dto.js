@@ -1,5 +1,4 @@
 const { z } = require("zod");
-const { isValidObjectId } = require("mongoose");
 
 const CreatePostDto = z.object({
     title: z
@@ -11,10 +10,7 @@ const CreatePostDto = z.object({
             .string('აღწერა აუცილებელია')
             .trim()
             .min(5, 'მინიმალური ოდენობაა 5')
-            .max(1000, 'მაქსიმალურია 1000'),
-    author: z
-            .string('ავტორი აუცილებელია')
-            .refine(isValidObjectId, 'ავტორის id არასწორია')
+            .max(1000, 'მაქსიმალურია 1000')
 })
 
 module.exports = CreatePostDto

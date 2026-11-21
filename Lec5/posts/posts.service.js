@@ -17,7 +17,7 @@ exports.createPost = async (req, res) => {
     const newPost = await postModel.create({
         title: req.body.title,
         desc: req.body.desc,
-        author: req.body.author
+        author: req.userId
     })
 
     const resp = await usersModel.findByIdAndUpdate(req.body.author, {

@@ -15,6 +15,11 @@ const userSchema = new mongoose.Schema({
         unique: true,
         lowercase: true
     },
+    password: {
+        type: String,
+        require: true,
+        select: false
+    },
     posts: {
         type: [mongoose.Schema.Types.ObjectId],
         ref: 'posts',
