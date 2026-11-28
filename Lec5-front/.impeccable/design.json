@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T08:58:38.320253+00:00",
+  "title": "Design System: Lec5 Feed",
+  "extensions": {
+    "colorMeta": {
+      "ultramarine": {
+        "role": "primary",
+        "displayName": "Electric Ultramarine",
+        "canonical": "oklch(0.52 0.25 268)",
+        "tonalRamp": [
+          "oklch(0.15 0.2 268)",
+          "oklch(0.27 0.2 268)",
+          "oklch(0.39 0.2 268)",
+          "oklch(0.51 0.2 268)",
+          "oklch(0.63 0.2 268)",
+          "oklch(0.75 0.2 268)",
+          "oklch(0.87 0.2 268)",
+          "oklch(0.95 0.2 268)"
+        ]
+      },
+      "ultramarine-wash": {
+        "role": "primary",
+        "displayName": "Ultramarine Wash",
+        "canonical": "oklch(0.94 0.035 268)",
+        "tonalRamp": [
+          "oklch(0.15 0.035 268)",
+          "oklch(0.27 0.035 268)",
+          "oklch(0.39 0.035 268)",
+          "oklch(0.51 0.035 268)",
+          "oklch(0.63 0.035 268)",
+          "oklch(0.75 0.035 268)",
+          "oklch(0.87 0.035 268)",
+          "oklch(0.95 0.035 268)"
+        ]
+      },
+      "ultramarine-wash-ink": {
+        "role": "primary",
+        "displayName": "Ultramarine Wash Ink",
+        "canonical": "oklch(0.4 0.2 268)",
+        "tonalRamp": [
+          "oklch(0.15 0.15 268)",
+          "oklch(0.27 0.15 268)",
+          "oklch(0.39 0.15 268)",
+          "oklch(0.51 0.15 268)",
+          "oklch(0.63 0.15 268)",
+          "oklch(0.75 0.15 268)",
+          "oklch(0.87 0.15 268)",
+          "oklch(0.95 0.15 268)"
+        ]
+      },
+      "on-ultramarine": {
+        "role": "primary",
+        "displayName": "On-Ultramarine",
+        "canonical": "oklch(0.99 0.005 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 270)",
+          "oklch(0.27 0.005 270)",
+          "oklch(0.39 0.005 270)",
+          "oklch(0.51 0.005 270)",
+          "oklch(0.63 0.005 270)",
+          "oklch(0.75 0.005 270)",
+          "oklch(0.87 0.005 270)",
+          "oklch(0.95 0.005 270)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "oklch(0.2 0.03 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.03 270)",
+          "oklch(0.27 0.03 270)",
+          "oklch(0.39 0.03 270)",
+          "oklch(0.51 0.03 270)",
+          "oklch(0.63 0.03 270)",
+          "oklch(0.75 0.03 270)",
+          "oklch(0.87 0.03 270)",
+          "oklch(0.95 0.03 270)"
+        ]
+      },
+      "cool-ground": {
+        "role": "neutral",
+        "displayName": "Cool Ground",
+        "canonical": "oklch(0.975 0.006 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 270)",
+          "oklch(0.27 0.006 270)",
+          "oklch(0.39 0.006 270)",
+          "oklch(0.51 0.006 270)",
+          "oklch(0.63 0.006 270)",
+          "oklch(0.75 0.006 270)",
+          "oklch(0.87 0.006 270)",
+          "oklch(0.95 0.006 270)"
+        ]
+      },
+      "sheet-white": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.51 0 0)",
+          "oklch(0.63 0 0)",
+          "oklch(0.75 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "pill-rest": {
+        "role": "neutral",
+        "displayName": "Pill Rest",
+        "canonical": "oklch(0.95 0.012 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 270)",
+          "oklch(0.27 0.012 270)",
+          "oklch(0.39 0.012 270)",
+          "oklch(0.51 0.012 270)",
+          "oklch(0.63 0.012 270)",
+          "oklch(0.75 0.012 270)",
+          "oklch(0.87 0.012 270)",
+          "oklch(0.95 0.012 270)"
+        ]
+      },
+      "pill-rest-ink": {
+        "role": "neutral",
+        "displayName": "Pill Rest Ink",
+        "canonical": "oklch(0.25 0.03 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.03 270)",
+          "oklch(0.27 0.03 270)",
+          "oklch(0.39 0.03 270)",
+          "oklch(0.51 0.03 270)",
+          "oklch(0.63 0.03 270)",
+          "oklch(0.75 0.03 270)",
+          "oklch(0.87 0.03 270)",
+          "oklch(0.95 0.03 270)"
+        ]
+      },
+      "thread-well": {
+        "role": "neutral",
+        "displayName": "Thread Well",
+        "canonical": "oklch(0.955 0.008 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 270)",
+          "oklch(0.27 0.008 270)",
+          "oklch(0.39 0.008 270)",
+          "oklch(0.51 0.008 270)",
+          "oklch(0.63 0.008 270)",
+          "oklch(0.75 0.008 270)",
+          "oklch(0.87 0.008 270)",
+          "oklch(0.95 0.008 270)"
+        ]
+      },
+      "slate-meta": {
+        "role": "neutral",
+        "displayName": "Slate Meta",
+        "canonical": "oklch(0.48 0.025 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.025 270)",
+          "oklch(0.27 0.025 270)",
+          "oklch(0.39 0.025 270)",
+          "oklch(0.51 0.025 270)",
+          "oklch(0.63 0.025 270)",
+          "oklch(0.75 0.025 270)",
+          "oklch(0.87 0.025 270)",
+          "oklch(0.95 0.025 270)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.91 0.012 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 270)",
+          "oklch(0.27 0.012 270)",
+          "oklch(0.39 0.012 270)",
+          "oklch(0.51 0.012 270)",
+          "oklch(0.63 0.012 270)",
+          "oklch(0.75 0.012 270)",
+          "oklch(0.87 0.012 270)",
+          "oklch(0.95 0.012 270)"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "oklch(0.89 0.014 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.014 270)",
+          "oklch(0.27 0.014 270)",
+          "oklch(0.39 0.014 270)",
+          "oklch(0.51 0.014 270)",
+          "oklch(0.63 0.014 270)",
+          "oklch(0.75 0.014 270)",
+          "oklch(0.87 0.014 270)",
+          "oklch(0.95 0.014 270)"
+        ]
+      },
+      "error-red": {
+        "role": "error",
+        "displayName": "Error Red",
+        "canonical": "oklch(0.56 0.22 25)",
+        "tonalRamp": [
+          "oklch(0.15 0.18 25)",
+          "oklch(0.27 0.18 25)",
+          "oklch(0.39 0.18 25)",
+          "oklch(0.51 0.18 25)",
+          "oklch(0.63 0.18 25)",
+          "oklch(0.75 0.18 25)",
+          "oklch(0.87 0.18 25)",
+          "oklch(0.95 0.18 25)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Auth brand-panel slogan only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Auth form title."
+      },
+      "composer-title": {
+        "displayName": "Composer Title",
+        "purpose": "Composer title field; writing a post feels like writing a headline."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Post titles."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "In-feed section heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Post text, composer body, auth inputs; max 65ch."
+      },
+      "name": {
+        "displayName": "Name",
+        "purpose": "Author names on posts."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form field labels."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Timestamps, counts, hints in slate."
+      },
+      "count": {
+        "displayName": "Count",
+        "purpose": "Reaction counts inside pills, tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 2px oklch(0.2 0.03 270 / 0.04), 0 4px 16px -4px oklch(0.2 0.03 270 / 0.08)",
+        "purpose": "Resting state of every sheet: post cards, composer, comment bubbles, skeletons."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px oklch(0.2 0.03 270 / 0.05), 0 12px 32px -8px oklch(0.2 0.03 270 / 0.14)",
+        "purpose": "Composer on focus-within; auth showcase post."
+      },
+      {
+        "name": "comment-focus-ring",
+        "value": "0 0 0 3px oklch(0.52 0.25 268 / 0.15)",
+        "purpose": "Comment composer capsule on focus-within, with border at ultramarine 50%."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only authored easing; all signature motion."
+      },
+      {
+        "name": "reaction-pop",
+        "value": "420ms ease-out-expo; scale 1 -> 1.32 rotate(-8deg) -> 1",
+        "purpose": "Reaction icon springs when switched on."
+      },
+      {
+        "name": "count-tick",
+        "value": "260ms ease-out-expo; translateY(40%) opacity 0 -> rest",
+        "purpose": "Reaction count ticks on change."
+      },
+      {
+        "name": "thread-unfold",
+        "value": "grid-template-rows 0fr -> 1fr, 300ms ease-out-expo",
+        "purpose": "Comment thread opens and closes."
+      },
+      {
+        "name": "rise-in",
+        "value": "420ms ease-out-expo; translateY(8px) opacity 0 -> rest",
+        "purpose": "Newly created post enters the feed."
+      },
+      {
+        "name": "state-transition",
+        "value": "200ms",
+        "purpose": "Pill background/color changes; press scale 0.95."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animations none; transitions 0ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Post action: ultramarine pill; disabled becomes a resting gray pill.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-btn-primary\">Post</button><button class=\"ds-btn-primary\" disabled>Post</button></div>",
+      "css": ":host{--primary:oklch(0.52 0.25 268);--primary-foreground:oklch(0.99 0.005 270);--foreground:oklch(0.2 0.03 270);--background:oklch(0.975 0.006 270);--card:oklch(1 0 0);--secondary:oklch(0.95 0.012 270);--secondary-foreground:oklch(0.25 0.03 270);--muted:oklch(0.955 0.008 270);--muted-foreground:oklch(0.48 0.025 270);--accent:oklch(0.94 0.035 268);--accent-foreground:oklch(0.4 0.2 268);--destructive:oklch(0.56 0.22 25);--border:oklch(0.91 0.012 270);--input:oklch(0.89 0.014 270);--ring:oklch(0.52 0.25 268);--shadow-sheet:0 1px 2px oklch(0.2 0.03 270 / 0.04),0 4px 16px -4px oklch(0.2 0.03 270 / 0.08);--shadow-lift:0 2px 4px oklch(0.2 0.03 270 / 0.05),0 12px 32px -8px oklch(0.2 0.03 270 / 0.14);--ease-out-expo:cubic-bezier(0.16,1,0.3,1);--ds-head:'Bricolage Grotesque Variable','Geist Variable',sans-serif;--ds-sans:'Geist Variable',sans-serif;} .ds-btn-primary{height:36px;padding:0 20px;border:none;border-radius:9999px;background:var(--primary);color:var(--primary-foreground);font:600 14px var(--ds-sans);cursor:pointer;transition:filter .2s,transform .2s;}.ds-btn-primary:hover{filter:brightness(1.08);}.ds-btn-primary:active{transform:scale(.97);}.ds-btn-primary:focus-visible{outline:2px solid var(--ring);outline-offset:2px;}.ds-btn-primary:disabled{background:var(--secondary);color:var(--muted-foreground);cursor:default;filter:none;}"
+    },
+    {
+      "name": "Auth Submit Button",
+      "kind": "button",
+      "refersTo": "button-auth",
+      "description": "Full-width 44px submit on auth forms, field radius.",
+      "html": "<button class=\"ds-btn-auth\">Sign in</button>",
+      "css": ":host{--primary:oklch(0.52 0.25 268);--primary-foreground:oklch(0.99 0.005 270);--foreground:oklch(0.2 0.03 270);--background:oklch(0.975 0.006 270);--card:oklch(1 0 0);--secondary:oklch(0.95 0.012 270);--secondary-foreground:oklch(0.25 0.03 270);--muted:oklch(0.955 0.008 270);--muted-foreground:oklch(0.48 0.025 270);--accent:oklch(0.94 0.035 268);--accent-foreground:oklch(0.4 0.2 268);--destructive:oklch(0.56 0.22 25);--border:oklch(0.91 0.012 270);--input:oklch(0.89 0.014 270);--ring:oklch(0.52 0.25 268);--shadow-sheet:0 1px 2px oklch(0.2 0.03 270 / 0.04),0 4px 16px -4px oklch(0.2 0.03 270 / 0.08);--shadow-lift:0 2px 4px oklch(0.2 0.03 270 / 0.05),0 12px 32px -8px oklch(0.2 0.03 270 / 0.14);--ease-out-expo:cubic-bezier(0.16,1,0.3,1);--ds-head:'Bricolage Grotesque Variable','Geist Variable',sans-serif;--ds-sans:'Geist Variable',sans-serif;} .ds-btn-auth{width:320px;height:44px;border:none;border-radius:1.05rem;background:var(--primary);color:var(--primary-foreground);font:600 15px var(--ds-sans);cursor:pointer;}.ds-btn-auth:hover{filter:brightness(1.08);}.ds-btn-auth:focus-visible{outline:2px solid var(--ring);outline-offset:2px;}"
+    },
+    {
+      "name": "Reaction Pills",
+      "kind": "chip",
+      "refersTo": "reaction-pill",
+      "description": "Signature like/dislike toggles: rest gray, like active ultramarine, dislike active ink.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-pill ds-like ds-on\" aria-pressed=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/></svg><span class=\"ds-count\">24</span></button><button class=\"ds-pill ds-like\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/></svg><span class=\"ds-count\">3</span></button><button class=\"ds-pill ds-dislike\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 14V2\"/><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"/></svg><span class=\"ds-count\">2</span></button><button class=\"ds-pill ds-dislike ds-on\" aria-pressed=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 14V2\"/><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"/></svg><span class=\"ds-count\">5</span></button></div>",
+      "css": ":host{--primary:oklch(0.52 0.25 268);--primary-foreground:oklch(0.99 0.005 270);--foreground:oklch(0.2 0.03 270);--background:oklch(0.975 0.006 270);--card:oklch(1 0 0);--secondary:oklch(0.95 0.012 270);--secondary-foreground:oklch(0.25 0.03 270);--muted:oklch(0.955 0.008 270);--muted-foreground:oklch(0.48 0.025 270);--accent:oklch(0.94 0.035 268);--accent-foreground:oklch(0.4 0.2 268);--destructive:oklch(0.56 0.22 25);--border:oklch(0.91 0.012 270);--input:oklch(0.89 0.014 270);--ring:oklch(0.52 0.25 268);--shadow-sheet:0 1px 2px oklch(0.2 0.03 270 / 0.04),0 4px 16px -4px oklch(0.2 0.03 270 / 0.08);--shadow-lift:0 2px 4px oklch(0.2 0.03 270 / 0.05),0 12px 32px -8px oklch(0.2 0.03 270 / 0.14);--ease-out-expo:cubic-bezier(0.16,1,0.3,1);--ds-head:'Bricolage Grotesque Variable','Geist Variable',sans-serif;--ds-sans:'Geist Variable',sans-serif;} .ds-pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:none;border-radius:9999px;font:600 14px var(--ds-sans);cursor:pointer;transition:background-color .2s,color .2s,transform .2s;}.ds-pill:active{transform:scale(.95);}.ds-pill:focus-visible{outline:2px solid var(--ring);outline-offset:2px;}.ds-count{font:800 14px var(--ds-head);font-variant-numeric:tabular-nums;}.ds-like,.ds-dislike{background:var(--secondary);color:var(--secondary-foreground);}.ds-like:hover{background:var(--accent);color:var(--accent-foreground);}.ds-dislike:hover{background:oklch(0.2 0.03 270 / 0.1);color:var(--foreground);}.ds-like.ds-on,.ds-like.ds-on:hover{background:var(--primary);color:var(--primary-foreground);}.ds-dislike.ds-on,.ds-dislike.ds-on:hover{background:var(--foreground);color:var(--background);}"
+    },
+    {
+      "name": "Comment Toggle",
+      "kind": "chip",
+      "refersTo": "comment-toggle-open",
+      "description": "Right-aligned pill; slate at rest, ultramarine wash when the thread is open.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-pill ds-ct\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg><span>2 comments</span></button><button class=\"ds-pill ds-ct ds-open\" aria-expanded=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg><span>2 comments</span></button></div>",
+      "css": ":host{--primary:oklch(0.52 0.25 268);--primary-foreground:oklch(0.99 0.005 270);--foreground:oklch(0.2 0.03 270);--background:oklch(0.975 0.006 270);--card:oklch(1 0 0);--secondary:oklch(0.95 0.012 270);--secondary-foreground:oklch(0.25 0.03 270);--muted:oklch(0.955 0.008 270);--muted-foreground:oklch(0.48 0.025 270);--accent:oklch(0.94 0.035 268);--accent-foreground:oklch(0.4 0.2 268);--destructive:oklch(0.56 0.22 25);--border:oklch(0.91 0.012 270);--input:oklch(0.89 0.014 270);--ring:oklch(0.52 0.25 268);--shadow-sheet:0 1px 2px oklch(0.2 0.03 270 / 0.04),0 4px 16px -4px oklch(0.2 0.03 270 / 0.08);--shadow-lift:0 2px 4px oklch(0.2 0.03 270 / 0.05),0 12px 32px -8px oklch(0.2 0.03 270 / 0.14);--ease-out-expo:cubic-bezier(0.16,1,0.3,1);--ds-head:'Bricolage Grotesque Variable','Geist Variable',sans-serif;--ds-sans:'Geist Variable',sans-serif;} .ds-pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:none;border-radius:9999px;font:600 14px var(--ds-sans);cursor:pointer;transition:background-color .2s,color .2s,transform .2s;}.ds-pill:active{transform:scale(.95);}.ds-pill:focus-visible{outline:2px solid var(--ring);outline-offset:2px;}.ds-count{font:800 14px var(--ds-head);font-variant-numeric:tabular-nums;}.ds-ct{background:transparent;color:var(--muted-foreground);padding:0 12px;}.ds-ct:hover{background:var(--secondary);color:var(--foreground);}.ds-ct.ds-open{background:var(--accent);color:var(--accent-foreground);}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Auth field: 13px semibold label, 44px white field, error text below.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"e\">Email</label><input class=\"ds-input\" id=\"e\" placeholder=\"you@example.com\"><p class=\"ds-err\">Enter a valid email</p></div>",
+      "css": ":host{--primary:oklch(0.52 0.25 268);--primary-foreground:oklch(0.99 0.005 270);--foreground:oklch(0.2 0.03 270);--background:oklch(0.975 0.006 270);--card:oklch(1 0 0);--secondary:oklch(0.95 0.012 270);--secondary-foreground:oklch(0.25 0.03 270);--muted:oklch(0.955 0.008 270);--muted-foreground:oklch(0.48 0.025 270);--accent:oklch(0.94 0.035 268);--accent-foreground:oklch(0.4 0.2 268);--destructive:oklch(0.56 0.22 25);--border:oklch(0.91 0.012 270);--input:oklch(0.89 0.014 270);--ring:oklch(0.52 0.25 268);--shadow-sheet:0 1px 2px oklch(0.2 0.03 270 / 0.04),0 4px 16px -4px oklch(0.2 0.03 270 / 0.08);--shadow-lift:0 2px 4px oklch(0.2 0.03 270 / 0.05),0 12px 32px -8px oklch(0.2 0.03 270 / 0.14);--ease-out-expo:cubic-bezier(0.16,1,0.3,1);--ds-head:'Bricolage Grotesque Variable','Geist Variable',sans-serif;--ds-sans:'Geist Variable',sans-serif;} .ds-field{display:grid;gap:6px;width:320px;}.ds-label{font:600 13px var(--ds-sans);color:var(--foreground);}.ds-input{height:44px;padding:0 14px;border:1px solid var(--input);border-radius:1.05rem;background:var(--card);color:var(--foreground);font:400 15px var(--ds-sans);}.ds-input::placeholder{color:var(--muted-foreground);}.ds-input:focus-visible{outline:2px solid var(--ring);outline-offset:2px;}.ds-err{margin:0;font:500 13px var(--ds-sans);color:var(--destructive);}"
+    },
+    {
+      "name": "Post Card",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "White sheet with hairline border and Sheet shadow: author, Bricolage title, body, reactions.",
+      "html": "<article class=\"ds-sheet\"><header class=\"ds-hd\"><span class=\"ds-av\">EM</span><div><p class=\"ds-name\">Ana K.</p><p class=\"ds-meta\">2 min. ago</p></div></header><h3 class=\"ds-title\">Express 5 catches async errors for you</h3><p class=\"ds-body\">No more try/catch in every route handler.</p><div style=\"display:flex;gap:8px;margin-top:16px\"><button class=\"ds-pill ds-on\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/></svg><span class=\"ds-count\">24</span></button><button class=\"ds-pill ds-rest\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 14V2\"/><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"/></svg><span class=\"ds-count\">2</span></button></div></article>",
+      "css": ":host{--primary:oklch(0.52 0.25 268);--primary-foreground:oklch(0.99 0.005 270);--foreground:oklch(0.2 0.03 270);--background:oklch(0.975 0.006 270);--card:oklch(1 0 0);--secondary:oklch(0.95 0.012 270);--secondary-foreground:oklch(0.25 0.03 270);--muted:oklch(0.955 0.008 270);--muted-foreground:oklch(0.48 0.025 270);--accent:oklch(0.94 0.035 268);--accent-foreground:oklch(0.4 0.2 268);--destructive:oklch(0.56 0.22 25);--border:oklch(0.91 0.012 270);--input:oklch(0.89 0.014 270);--ring:oklch(0.52 0.25 268);--shadow-sheet:0 1px 2px oklch(0.2 0.03 270 / 0.04),0 4px 16px -4px oklch(0.2 0.03 270 / 0.08);--shadow-lift:0 2px 4px oklch(0.2 0.03 270 / 0.05),0 12px 32px -8px oklch(0.2 0.03 270 / 0.14);--ease-out-expo:cubic-bezier(0.16,1,0.3,1);--ds-head:'Bricolage Grotesque Variable','Geist Variable',sans-serif;--ds-sans:'Geist Variable',sans-serif;} .ds-pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:none;border-radius:9999px;font:600 14px var(--ds-sans);cursor:pointer;transition:background-color .2s,color .2s,transform .2s;}.ds-pill:active{transform:scale(.95);}.ds-pill:focus-visible{outline:2px solid var(--ring);outline-offset:2px;}.ds-count{font:800 14px var(--ds-head);font-variant-numeric:tabular-nums;}.ds-sheet{width:420px;padding:20px;border:1px solid var(--border);border-radius:1.35rem;background:var(--card);color:var(--foreground);box-shadow:var(--shadow-sheet);font-family:var(--ds-sans);}.ds-hd{display:flex;align-items:center;gap:12px;}.ds-av{display:grid;place-items:center;width:40px;height:40px;border-radius:9999px;background:oklch(0.93 0.045 155);color:oklch(0.35 0.08 155);font:700 14px var(--ds-head);}.ds-name{margin:0;font-weight:600;font-size:15px;}.ds-meta{margin:0;font-size:13px;color:var(--muted-foreground);}.ds-title{margin:16px 0 0;font:800 1.5rem/1.25 var(--ds-head);letter-spacing:-0.02em;text-wrap:balance;}.ds-body{margin:6px 0 0;font-size:15px;line-height:1.625;color:oklch(0.2 0.03 270 / 0.8);}.ds-on{background:var(--primary);color:var(--primary-foreground);}.ds-rest{background:var(--secondary);color:var(--secondary-foreground);}.ds-rest:hover{background:oklch(0.2 0.03 270 / 0.1);}"
+    },
+    {
+      "name": "Comment Thread",
+      "kind": "custom",
+      "refersTo": "comment-bubble",
+      "description": "Thread-well tray with speech-tail bubbles and a capsule composer with round send button.",
+      "html": "<div class=\"ds-well\"><div class=\"ds-row\"><span class=\"ds-sav\">NN</span><div class=\"ds-bub\"><p class=\"ds-bn\">Nika</p><p class=\"ds-bt\">Same, it saved me a lot of boilerplate.</p></div></div><div class=\"ds-row\"><span class=\"ds-sav\">AK</span><div class=\"ds-cap\"><input class=\"ds-ci\" placeholder=\"Write a comment…\"><button class=\"ds-send\" aria-label=\"Send\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/></svg></button></div></div></div>",
+      "css": ":host{--primary:oklch(0.52 0.25 268);--primary-foreground:oklch(0.99 0.005 270);--foreground:oklch(0.2 0.03 270);--background:oklch(0.975 0.006 270);--card:oklch(1 0 0);--secondary:oklch(0.95 0.012 270);--secondary-foreground:oklch(0.25 0.03 270);--muted:oklch(0.955 0.008 270);--muted-foreground:oklch(0.48 0.025 270);--accent:oklch(0.94 0.035 268);--accent-foreground:oklch(0.4 0.2 268);--destructive:oklch(0.56 0.22 25);--border:oklch(0.91 0.012 270);--input:oklch(0.89 0.014 270);--ring:oklch(0.52 0.25 268);--shadow-sheet:0 1px 2px oklch(0.2 0.03 270 / 0.04),0 4px 16px -4px oklch(0.2 0.03 270 / 0.08);--shadow-lift:0 2px 4px oklch(0.2 0.03 270 / 0.05),0 12px 32px -8px oklch(0.2 0.03 270 / 0.14);--ease-out-expo:cubic-bezier(0.16,1,0.3,1);--ds-head:'Bricolage Grotesque Variable','Geist Variable',sans-serif;--ds-sans:'Geist Variable',sans-serif;} .ds-well{display:grid;gap:12px;width:420px;padding:16px 20px;border-top:1px solid var(--border);background:oklch(0.955 0.008 270 / 0.6);font-family:var(--ds-sans);color:var(--foreground);}.ds-row{display:flex;gap:10px;align-items:flex-start;}.ds-sav{display:grid;place-items:center;flex:none;width:24px;height:24px;margin-top:4px;border-radius:9999px;background:oklch(0.93 0.045 295);color:oklch(0.35 0.08 295);font:700 10px var(--ds-head);}.ds-bub{padding:8px 14px;border-radius:0.6rem 1.35rem 1.35rem 1.35rem;background:var(--card);box-shadow:var(--shadow-sheet);}.ds-bn{margin:0;font-weight:600;font-size:13px;}.ds-bt{margin:0;font-size:14px;line-height:1.625;}.ds-cap{flex:1;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border:1px solid var(--border);border-radius:20px;background:var(--card);transition:border-color .2s,box-shadow .2s;}.ds-cap:focus-within{border-color:oklch(0.52 0.25 268 / 0.5);box-shadow:0 0 0 3px oklch(0.52 0.25 268 / 0.15);}.ds-ci{flex:1;border:none;background:transparent;font:400 14px var(--ds-sans);outline:none;}.ds-send{display:grid;place-items:center;width:32px;height:32px;border:none;border-radius:9999px;background:var(--primary);color:var(--primary-foreground);cursor:pointer;transition:transform .2s;}.ds-send:active{transform:scale(.9);}.ds-send:focus-visible{outline:2px solid var(--ring);outline-offset:2px;}"
+    },
+    {
+      "name": "Header and Wordmark",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Sticky blurred header with the ink L5 tile wordmark and ghost Sign out pill.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-wm\"><span class=\"ds-tile\">L5</span><span>Lec5 <span class=\"ds-feed\">Feed</span></span></span><button class=\"ds-ghost\">Sign out</button></header>",
+      "css": ":host{--primary:oklch(0.52 0.25 268);--primary-foreground:oklch(0.99 0.005 270);--foreground:oklch(0.2 0.03 270);--background:oklch(0.975 0.006 270);--card:oklch(1 0 0);--secondary:oklch(0.95 0.012 270);--secondary-foreground:oklch(0.25 0.03 270);--muted:oklch(0.955 0.008 270);--muted-foreground:oklch(0.48 0.025 270);--accent:oklch(0.94 0.035 268);--accent-foreground:oklch(0.4 0.2 268);--destructive:oklch(0.56 0.22 25);--border:oklch(0.91 0.012 270);--input:oklch(0.89 0.014 270);--ring:oklch(0.52 0.25 268);--shadow-sheet:0 1px 2px oklch(0.2 0.03 270 / 0.04),0 4px 16px -4px oklch(0.2 0.03 270 / 0.08);--shadow-lift:0 2px 4px oklch(0.2 0.03 270 / 0.05),0 12px 32px -8px oklch(0.2 0.03 270 / 0.14);--ease-out-expo:cubic-bezier(0.16,1,0.3,1);--ds-head:'Bricolage Grotesque Variable','Geist Variable',sans-serif;--ds-sans:'Geist Variable',sans-serif;} .ds-nav{display:flex;align-items:center;justify-content:space-between;width:480px;height:64px;padding:0 16px;border-bottom:1px solid var(--border);background:oklch(0.975 0.006 270 / 0.85);backdrop-filter:blur(12px);}.ds-wm{display:inline-flex;align-items:center;gap:8px;font:800 18px var(--ds-head);letter-spacing:-0.025em;color:var(--foreground);}.ds-tile{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--foreground);color:var(--background);font:900 13px var(--ds-head);}.ds-feed{color:var(--muted-foreground);}.ds-ghost{height:36px;padding:0 12px;border:none;border-radius:9999px;background:transparent;color:var(--muted-foreground);font:500 14px var(--ds-sans);cursor:pointer;}.ds-ghost:hover{background:var(--secondary);color:var(--foreground);}.ds-ghost:focus-visible{outline:2px solid var(--ring);outline-offset:2px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Loud Reaction",
+    "overview": "**Creative North Star: \"The Loud Reaction\"**\n\nThe feed is a conversation on a bright, cool ground. White rounded sheets float a hair above it on soft, ink-tinted shadows; every word sits in deep ink. Exactly one electric ultramarine exists, and it is spent on things you can press or have pressed: the Post button, the send arrow, a like you have given. Everything at rest is quiet slate and pale cool gray, so the moment a reaction lands, it is the loudest thing on the screen.\n\nType does the expressive work. Bricolage Grotesque at extra-bold weight with tight negative tracking carries every heading, post title and reaction count; Geist carries everything you read at length. Density is relaxed but not airy: a single 680px column, 16px between sheets, 16 to 20px inside them. Motion is spent in one place: the reaction icon springs on, its count ticks up, and a comment thread unfolds by growing its grid row.\n\nThe auth surfaces flip the ratio once: a full ultramarine brand panel (the only field the color owns) beside a plain form column. That inversion is the identity's billboard; the feed never repeats it.",
+    "keyCharacteristics": [
+      "Bright cool ground (hue 270), white sheets, ink text; no gray admin card list.",
+      "One accent, ultramarine, reserved for pressable and pressed states.",
+      "Dislike active is ink, never red and never ultramarine.",
+      "Bricolage Grotesque 800 with negative tracking over Geist body.",
+      "Pills for every feed action, generously rounded sheets, soft two-layer shadows.",
+      "One authored motion moment: reaction spring plus count tick."
+    ],
+    "rules": [
+      {
+        "name": "The Pressed-Means-Ultramarine Rule",
+        "body": "Ultramarine appears only on something you can press or have pressed (plus the focus ring and the auth brand panel). Never use it for decoration, headings, icons at rest or informational badges.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Dissent Rule",
+        "body": "An active dislike is filled ink (ink background, cool-ground text). Dissent is serious, not alarming: never red, never ultramarine.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Faces Rule",
+        "body": "Avatar tints stay low-chroma (0.045 background, 0.08 initials) so authors read apart without competing with the action color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heavy Headline Rule",
+        "body": "Bricolage is set at 800 with negative tracking (-0.02em to -0.03em) everywhere it appears. No light or regular Bricolage.",
+        "section": "typography"
+      },
+      {
+        "name": "The Loud Numbers Rule",
+        "body": "Reaction counts are set in Bricolage 800 with tabular numerals; they are part of the reaction, not metadata.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sheet-On-Ground Rule",
+        "body": "Content lives on white sheets with a hairline border plus the Sheet shadow. Lift is a response to attention (focus within) or a showcase, never a resting state for feed content.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill-For-Press Rule",
+        "body": "If you can press it in the feed, it is a full pill. Rectangles with radius are for things you type into or read.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep ultramarine on pressable or pressed things only, plus focus rings and the auth brand panel.",
+      "**Do** render an active dislike as ink fill with cool-ground text.",
+      "**Do** set every heading, post title and count in Bricolage 800 with -0.02em to -0.03em tracking.",
+      "**Do** put feed content on white sheets with a hairline border and the Sheet shadow; reserve Lift for focus-within and showcases.",
+      "**Do** make every feed action a full pill, 36px tall.",
+      "**Do** show validation errors in 13px error red directly under the field they belong to.",
+      "**Do** honor reduced motion: the reaction spring, count tick and rise-in all switch off."
+    ],
+    "donts": [
+      "**Don't** use red for dislike; error red is for validation and destructive hover only.",
+      "**Don't** fill large surfaces with ultramarine anywhere except the auth brand panel.",
+      "**Don't** add a second accent hue; per-author avatar tints stay low-chroma and avoid hue 268.",
+      "**Don't** use hard or colored shadows; both shadows are soft and ink-tinted.",
+      "**Don't** set Bricolage at light or regular weight, or use it for body copy.",
+      "**Don't** add new motion moments beyond the reaction spring, count tick, thread unfold and new-post rise-in."
+    ]
+  }
+}

@@ -4,6 +4,7 @@ const commentsModel = require("../comments/comments.model")
 
 exports.getAllPosts = async (req, res) => {
     const posts = await postModel.find()
+        .sort({ createdAt: -1 })
         .populate('author', 'fullName')
         .populate({
             path: 'comments',
@@ -20,10 +21,11 @@ exports.createPost = async (req, res) => {
         author: req.userId
     })
 
-    const resp = await usersModel.findByIdAndUpdate(req.body.author, {
+    await usersModel.findByIdAndUpdate(req.userId, {
         $push: {posts: newPost._id}
     }, {new: true})
 
+    await newPost.populate('author', 'fullName')
     res.status(201).json(newPost)
 }
 
@@ -56,4 +58,35 @@ exports.updatePostById =  async (req, res) => {
 
     const post = await postModel.findByIdAndUpdate(id, req.body, {new: true})
     res.json(post)
+}
+
+// toggles like/dislike: same reaction again removes it, opposite reaction switches it
+exports.reactToPost = async (req, res) => {
+    const id = req.params.id
+    const userId = req.userId
+    const { type } = req.body
+
+    const post = await postModel.findById(id)
+    if (!post) {
+        return res.status(404).json({ success: false, message: "post not found" })
+    }
+
+    const field = type === 'like' ? 'likes' : 'dislikes'
+    const opposite = type === 'like' ? 'dislikes' : 'likes'
+    const alreadyReacted = post[field].some(uid => uid.equals(userId))
+
+    const update = alreadyReacted
+        ? { $pull: { [field]: userId } }
+        : { $addToSet: { [field]: userId }, $pull: { [opposite]: userId } }
+
+    const updated = await postModel.findByIdAndUpdate(id, update, { new: true })
+
+    res.json({
+        success: true,
+        data: {
+            likes: updated.likes,
+            dislikes: updated.dislikes,
+            myReaction: alreadyReacted ? null : type
+        }
+    })
 }

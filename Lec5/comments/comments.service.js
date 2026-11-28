@@ -1,6 +1,5 @@
 const commentsModel = require("./comments.model")
 const postsModel = require("../posts/posts.model")
-const usersModel = require("../users/users.model")
 
 exports.getAllComments = async (req, res) => {
     const filter = {}
@@ -20,20 +19,18 @@ exports.getAllComments = async (req, res) => {
 }
 
 exports.createComment = async (req, res) => {
-    const [author, post] = await Promise.all([
-        usersModel.exists({_id: req.body.author}),
-        postsModel.exists({_id: req.body.post})
-    ])
-    if(!author || !post){
+    // author always comes from the JWT, never from the body
+    const post = await postsModel.exists({_id: req.body.post})
+    if(!post){
         return res.status(404).json({
             success: false,
-            message: "Author or post not found"
+            message: "Post not found"
         })
     }
 
     const newComment = await commentsModel.create({
         content: req.body.content,
-        author: req.body.author,
+        author: req.userId,
         post: req.body.post
     })
 
@@ -41,6 +38,7 @@ exports.createComment = async (req, res) => {
         $push: {comments: newComment._id}
     })
 
+    await newComment.populate('author', 'fullName')
     res.status(201).json(newComment)
 }
 
@@ -54,11 +52,11 @@ exports.getCommentById = async (req, res) => {
 exports.deleteCommentById = async (req, res) => {
     const id = req.params.id
 
-    const comment = await commentsModel.findByIdAndDelete(id)
+    const comment = await commentsModel.findOneAndDelete({_id: id, author: req.userId})
     if(!comment){
         return res.status(404).json({
             success: false,
-            message: "Comment not found"
+            message: "Comment not found or you are not its author"
         })
     }
 
@@ -71,8 +69,14 @@ exports.deleteCommentById = async (req, res) => {
 exports.updateCommentById = async (req, res) => {
     const id = req.params.id
 
-    const comment = await commentsModel.findByIdAndUpdate(id, {
+    const comment = await commentsModel.findOneAndUpdate({_id: id, author: req.userId}, {
         content: req.body.content
-    }, {new: true})
+    }, {new: true}).populate('author', 'fullName')
+    if(!comment){
+        return res.status(404).json({
+            success: false,
+            message: "Comment not found or you are not its author"
+        })
+    }
     res.json(comment)
 }
