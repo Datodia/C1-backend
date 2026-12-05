@@ -11,4 +11,8 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  // only used by `npm start` (vite preview) when deployed as a Render web service
+  preview: {
+    allowedHosts: ['.onrender.com'],
+  },
 })

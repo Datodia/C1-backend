@@ -20,7 +20,8 @@ app.use('/comments', commentRouter)
 app.use('/how-it-works', howItWorksRouter)
 
 db().then(() => {
-    app.listen(3000, () => {
-        console.log('server runngin on http://localhost:3000')
+    const PORT = process.env.PORT || 3000
+    app.listen(PORT, () => {
+        console.log(`server runngin on http://localhost:${PORT}`)
     })
 })
