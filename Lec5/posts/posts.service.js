@@ -59,9 +59,10 @@ exports.getPostById =  async (req, res) => {
 exports.deletePostById =  async (req, res) => {
     const id = req.params.id
 
-    const post = await postModel.findByIdAndDelete(id)
+    // only the author can delete
+    const post = await postModel.findOneAndDelete({ _id: id, author: req.userId })
     if (!post) {
-        return res.status(404).json({ success: false, message: "post not found" })
+        return res.status(404).json({ success: false, message: "Post not found or you are not its author" })
     }
     await deleteImages(post.images.map(i => i.publicId))
     await usersModel.findByIdAndUpdate(post.author, {
@@ -74,7 +75,12 @@ exports.deletePostById =  async (req, res) => {
 exports.updatePostById =  async (req, res) => {
     const id = req.params.id
 
-    const post = await postModel.findByIdAndUpdate(id, req.body, {new: true})
+    // only the author can edit; only title/desc (validated by UpdatePostDto)
+    const post = await postModel.findOneAndUpdate({ _id: id, author: req.userId }, req.body, {new: true})
+        .populate('author', 'fullName')
+    if (!post) {
+        return res.status(404).json({ success: false, message: "Post not found or you are not its author" })
+    }
     res.json(post)
 }
 

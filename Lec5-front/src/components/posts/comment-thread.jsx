@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { ArrowUp, Trash2 } from 'lucide-react'
+import { ArrowUp, Pencil, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { parseApiError } from '@/api/client'
-import { createComment, deleteComment } from '@/api/comments'
+import { createComment, deleteComment, updateComment } from '@/api/comments'
 import { UserAvatar } from '@/components/brand'
 import { useAuth } from '@/context/auth-context'
 import { fullDate, timeAgo } from '@/lib/format'
@@ -15,6 +15,39 @@ export function CommentThread({ postId, comments, onChange, open, inputRef }) {
   const [text, setText] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState(null)
+  const [editingId, setEditingId] = useState(null)
+  const [editText, setEditText] = useState('')
+  const [editError, setEditError] = useState(null)
+  const [savingEdit, setSavingEdit] = useState(false)
+
+  const startEdit = (c) => {
+    setEditingId(c._id)
+    setEditText(c.content)
+    setEditError(null)
+  }
+
+  const cancelEdit = () => {
+    setEditingId(null)
+    setEditError(null)
+  }
+
+  const saveEdit = async (e) => {
+    e.preventDefault()
+    const content = editText.trim()
+    if (!content || savingEdit) return
+    setSavingEdit(true)
+    setEditError(null)
+    try {
+      const updated = await updateComment(editingId, content)
+      onChange(comments.map((c) => (c._id === updated._id ? { ...c, content: updated.content } : c)))
+      setEditingId(null)
+    } catch (err) {
+      const { message, fieldErrors } = parseApiError(err)
+      setEditError(fieldErrors.content ?? message)
+    } finally {
+      setSavingEdit(false)
+    }
+  }
 
   const submit = async (e) => {
     e.preventDefault()
@@ -63,25 +96,68 @@ export function CommentThread({ postId, comments, onChange, open, inputRef }) {
                   <li key={c._id} className="group flex gap-2.5">
                     <UserAvatar name={c.author?.fullName} seed={c.author?._id} size="sm" className="mt-1" />
                     <div className="min-w-0 flex-1">
-                      <div className="inline-block max-w-full rounded-2xl rounded-tl-md bg-card px-3.5 py-2 shadow-sheet">
-                        <p className="text-[13px] font-semibold">
-                          {c.author?.fullName ?? 'Unknown'}
-                          {mine && <span className="ml-1.5 font-normal text-muted-foreground">· you</span>}
-                        </p>
-                        <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{c.content}</p>
-                      </div>
-                      <div className="mt-1 flex items-center gap-3 pl-3.5 text-xs text-muted-foreground">
-                        <time dateTime={c.createdAt} title={fullDate(c.createdAt)}>{timeAgo(c.createdAt)}</time>
-                        {mine && (
-                          <button
-                            type="button"
-                            onClick={() => remove(c._id)}
-                            className="inline-flex items-center gap-1 rounded font-medium transition-colors hover:text-destructive sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
-                          >
-                            <Trash2 className="size-3" /> Delete
-                          </button>
-                        )}
-                      </div>
+                      {editingId === c._id ? (
+                        <form onSubmit={saveEdit} className="grid gap-1.5" aria-label="Edit comment">
+                          <textarea
+                            value={editText}
+                            onChange={(e) => {
+                              setEditText(e.target.value)
+                              if (editError) setEditError(null)
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' && !e.shiftKey) saveEdit(e)
+                              if (e.key === 'Escape') cancelEdit()
+                            }}
+                            maxLength={MAX}
+                            rows={1}
+                            autoFocus
+                            aria-label="Edit comment"
+                            aria-invalid={Boolean(editError)}
+                            className="field-sizing-content max-h-40 min-h-9 w-full resize-none rounded-2xl border bg-card px-3.5 py-2 text-sm outline-none focus:border-primary/50 focus:ring-3 focus:ring-primary/15"
+                          />
+                          {editError && <p className="pl-3.5 text-xs font-medium text-destructive">{editError}</p>}
+                          <div className="flex items-center gap-3 pl-3.5 text-xs">
+                            <button type="submit" disabled={savingEdit || !editText.trim()} className="font-semibold text-primary disabled:opacity-50">
+                              {savingEdit ? 'Saving…' : 'Save'}
+                            </button>
+                            <button type="button" onClick={cancelEdit} disabled={savingEdit} className="font-medium text-muted-foreground hover:text-foreground">
+                              Cancel
+                            </button>
+                            <span className="text-muted-foreground">Esc to cancel</span>
+                          </div>
+                        </form>
+                      ) : (
+                        <>
+                          <div className="inline-block max-w-full rounded-2xl rounded-tl-md bg-card px-3.5 py-2 shadow-sheet">
+                            <p className="text-[13px] font-semibold">
+                              {c.author?.fullName ?? 'Unknown'}
+                              {mine && <span className="ml-1.5 font-normal text-muted-foreground">· you</span>}
+                            </p>
+                            <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{c.content}</p>
+                          </div>
+                          <div className="mt-1 flex items-center gap-3 pl-3.5 text-xs text-muted-foreground">
+                            <time dateTime={c.createdAt} title={fullDate(c.createdAt)}>{timeAgo(c.createdAt)}</time>
+                            {mine && (
+                              <span className="flex items-center gap-3 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100">
+                                <button
+                                  type="button"
+                                  onClick={() => startEdit(c)}
+                                  className="inline-flex items-center gap-1 rounded font-medium transition-colors hover:text-foreground"
+                                >
+                                  <Pencil className="size-3" /> Edit
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => remove(c._id)}
+                                  className="inline-flex items-center gap-1 rounded font-medium transition-colors hover:text-destructive"
+                                >
+                                  <Trash2 className="size-3" /> Delete
+                                </button>
+                              </span>
+                            )}
+                          </div>
+                        </>
+                      )}
                     </div>
                   </li>
                 )

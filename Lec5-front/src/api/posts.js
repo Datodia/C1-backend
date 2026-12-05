@@ -11,3 +11,5 @@ export const createPost = ({ title, desc, images = [] }) => {
 }
 export const reactToPost = (id, type) =>
   api.post(`/posts/${id}/reactions`, { type }).then((r) => r.data.data)
+export const updatePost = (id, body) => api.put(`/posts/${id}`, body).then((r) => r.data)
+export const deletePost = (id) => api.delete(`/posts/${id}`).then((r) => r.data)

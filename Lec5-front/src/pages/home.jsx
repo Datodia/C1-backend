@@ -58,6 +58,8 @@ export default function HomePage() {
     setPosts((p) => [post, ...p])
   }
 
+  const onDeleted = (id) => setPosts((p) => p.filter((x) => x._id !== id))
+
   return (
     <div className="min-h-svh">
       <header className="sticky top-0 z-20 border-b bg-background/85 backdrop-blur-md">
@@ -116,7 +118,7 @@ export default function HomePage() {
         )}
 
         {posts.map((post) => (
-          <PostCard key={post._id} post={post} currentUserId={user?._id} isNew={newIds.has(post._id)} />
+          <PostCard key={post._id} post={post} currentUserId={user?._id} isNew={newIds.has(post._id)} onDeleted={onDeleted} />
         ))}
       </main>
     </div>
