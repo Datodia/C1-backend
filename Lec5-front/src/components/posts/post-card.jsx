@@ -97,6 +97,38 @@ export function PostCard({ post, currentUserId, isNew = false }) {
           {post.desc}
         </p>
 
+        {post.images?.length > 0 && (
+          <div
+            className={cn(
+              'mt-4 grid gap-1.5 overflow-hidden rounded-xl',
+              post.images.length > 1 && 'grid-cols-2'
+            )}
+          >
+            {post.images.map((img, idx) => (
+              <a
+                key={img.publicId ?? img.url}
+                href={img.url}
+                target="_blank"
+                rel="noreferrer"
+                className={cn(
+                  'block overflow-hidden bg-secondary',
+                  post.images.length === 3 && idx === 0 && 'row-span-2'
+                )}
+              >
+                <img
+                  src={img.url}
+                  alt={`${post.title} — photo ${idx + 1}`}
+                  loading="lazy"
+                  className={cn(
+                    'size-full object-cover transition-transform duration-300 hover:scale-[1.02]',
+                    post.images.length === 1 ? 'max-h-[28rem]' : 'aspect-square'
+                  )}
+                />
+              </a>
+            ))}
+          </div>
+        )}
+
         <div className="mt-4 flex items-center gap-2">
           <ReactionButton
             icon={ThumbsUp} label="Like" count={likes.length}

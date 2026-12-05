@@ -9,6 +9,13 @@ const postSchema = new mongoose.Schema({
         type: String,
         require: true
     },
+    images: {
+        type: [{
+            url: { type: String, required: true },
+            publicId: { type: String, required: true }
+        }],
+        default: []
+    },
     author:{
         type: mongoose.Schema.Types.ObjectId,
         require: true,

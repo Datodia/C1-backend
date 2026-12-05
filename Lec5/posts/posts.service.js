@@ -1,6 +1,7 @@
 const postModel = require("./posts.model")
 const usersModel = require("../users/users.model")
 const commentsModel = require("../comments/comments.model")
+const { uploadBuffer, deleteImages } = require("../config/cloudinary")
 
 exports.getAllPosts = async (req, res) => {
     const posts = await postModel.find()
@@ -15,9 +16,22 @@ exports.getAllPosts = async (req, res) => {
 }
 
 exports.createPost = async (req, res) => {
+    const files = req.files ?? []
+
+    const results = await Promise.allSettled(files.map(f => uploadBuffer(f.buffer)))
+    const images = results.filter(r => r.status === 'fulfilled').map(r => r.value)
+    if (images.length !== files.length) {
+        results.filter(r => r.status === 'rejected')
+            .forEach(r => console.error('cloudinary upload failed:', r.reason?.message || r.reason))
+        // roll back whatever made it to cloudinary before the failure
+        await deleteImages(images.map(i => i.publicId))
+        return res.status(502).json({ success: false, message: 'ფოტოს ატვირთვა ვერ მოხერხდა' })
+    }
+
     const newPost = await postModel.create({
         title: req.body.title,
         desc: req.body.desc,
+        images,
         author: req.userId
     })
 
@@ -46,6 +60,10 @@ exports.deletePostById =  async (req, res) => {
     const id = req.params.id
 
     const post = await postModel.findByIdAndDelete(id)
+    if (!post) {
+        return res.status(404).json({ success: false, message: "post not found" })
+    }
+    await deleteImages(post.images.map(i => i.publicId))
     await usersModel.findByIdAndUpdate(post.author, {
         $pull: {posts: post._id}
     }, {new: true})

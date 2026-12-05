@@ -3,7 +3,8 @@ const { rateLimit, ipKeyGenerator } = require('express-rate-limit')
 
 const rateLimiter = ({ limit = 5, windowMs = 60 * 1000, blockMs = 5 * 60 * 1000 } = {}) => {
     const blockedUntil = new Map()
-    const getKey = (req) => ipKeyGenerator(req.ip)
+    // logged-in user -> limit per account, otherwise per IP
+    const getKey = (req) => req.userId ? `user:${req.userId}` : ipKeyGenerator(req.ip)
 
     const sendBlocked = (res, until) => {
         const retryAfterSec = Math.ceil((until - Date.now()) / 1000)

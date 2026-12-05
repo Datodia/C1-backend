@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { ImagePlus, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { parseApiError } from '@/api/client'
 import { createPost } from '@/api/posts'
@@ -9,12 +10,47 @@ import { firstName } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 const DESC_MAX = 1000
+const MAX_IMAGES = 4
+const MAX_SIZE = 2 * 1024 * 1024
+const ACCEPT = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 
 export function CreatePostForm({ onCreated, titleRef }) {
   const { user } = useAuth()
   const [form, setForm] = useState({ title: '', desc: '' })
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const [images, setImages] = useState([]) // [{ file, preview }]
+  const fileInputRef = useRef(null)
+
+  // free object URLs when previews change / unmount
+  const imagesRef = useRef(images)
+  useEffect(() => { imagesRef.current = images }, [images])
+  useEffect(() => () => imagesRef.current.forEach((i) => URL.revokeObjectURL(i.preview)), [])
+
+  const onPickImages = (e) => {
+    const picked = Array.from(e.target.files ?? [])
+    e.target.value = ''
+    const room = MAX_IMAGES - images.length
+    const valid = []
+    for (const file of picked) {
+      if (!ACCEPT.includes(file.type)) { toast.error(`${file.name}: only jpg, png, webp, gif`); continue }
+      if (file.size > MAX_SIZE) { toast.error(`${file.name}: max 2MB`); continue }
+      valid.push(file)
+    }
+    if (valid.length > room) toast.error(`Up to ${MAX_IMAGES} photos per post`)
+    const next = valid.slice(0, Math.max(room, 0)).map((file) => ({ file, preview: URL.createObjectURL(file) }))
+    if (next.length) {
+      setImages((list) => [...list, ...next])
+      if (errors.images) setErrors((er) => ({ ...er, images: undefined }))
+    }
+  }
+
+  const removeImage = (idx) => {
+    setImages((list) => {
+      URL.revokeObjectURL(list[idx].preview)
+      return list.filter((_, i) => i !== idx)
+    })
+  }
 
   const onChange = (e) => {
     const { name, value } = e.target
@@ -30,9 +66,11 @@ export function CreatePostForm({ onCreated, titleRef }) {
     setSubmitting(true)
     setErrors({})
     try {
-      const post = await createPost(form)
+      const post = await createPost({ ...form, images: images.map((i) => i.file) })
       onCreated(post)
       setForm({ title: '', desc: '' })
+      images.forEach((i) => URL.revokeObjectURL(i.preview))
+      setImages([])
       toast.success('Posted to the feed')
     } catch (err) {
       const { message, fieldErrors } = parseApiError(err)
@@ -76,9 +114,49 @@ export function CreatePostForm({ onCreated, titleRef }) {
             className="field-sizing-content max-h-72 min-h-14 w-full resize-none bg-transparent py-1 text-[15px] leading-relaxed outline-none placeholder:text-muted-foreground focus-visible:outline-none"
           />
           {errors.desc && <p className="text-[13px] font-medium text-destructive">{errors.desc}</p>}
+          {images.length > 0 && (
+            <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Selected photos">
+              {images.map((img, idx) => (
+                <li key={img.preview} className="group relative aspect-square overflow-hidden rounded-xl border bg-secondary">
+                  <img src={img.preview} alt={`Selected photo ${idx + 1}`} className="size-full object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => removeImage(idx)}
+                    disabled={submitting}
+                    aria-label={`Remove photo ${idx + 1}`}
+                    className="absolute top-1.5 right-1.5 inline-flex size-7 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {errors.images && <p className="text-[13px] font-medium text-destructive">{errors.images}</p>}
         </div>
       </div>
       <div className="flex items-center justify-between gap-3 border-t px-4 py-3 sm:px-5">
+        <div className="flex items-center gap-2">
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept={ACCEPT.join(',')}
+          multiple
+          hidden
+          onChange={onPickImages}
+        />
+        <button
+          type="button"
+          onClick={() => fileInputRef.current?.click()}
+          disabled={submitting || images.length >= MAX_IMAGES}
+          aria-label="Add photos"
+          title={images.length >= MAX_IMAGES ? `Up to ${MAX_IMAGES} photos` : 'Add photos'}
+          className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+        >
+          <ImagePlus className="size-4" />
+          <span className="hidden sm:inline">Photo</span>
+          {images.length > 0 && <span className="tabular-nums">{images.length}/{MAX_IMAGES}</span>}
+        </button>
         <span
           className={cn(
             'text-xs tabular-nums text-muted-foreground transition-opacity',
@@ -88,8 +166,9 @@ export function CreatePostForm({ onCreated, titleRef }) {
         >
           {form.desc.length}/{DESC_MAX}
         </span>
+        </div>
         <Button type="submit" disabled={!canPost} className="h-9 rounded-full px-5 font-semibold disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100">
-          {submitting ? 'Posting…' : 'Post'}
+          {submitting ? (images.length ? 'Uploading…' : 'Posting…') : 'Post'}
         </Button>
       </div>
     </form>
