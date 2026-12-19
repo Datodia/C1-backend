@@ -11,7 +11,7 @@ const rateLimiter = require("../middlewares/rate-limit.middleware");
 
 const authRouter = new Router()
 
-authRouter.post('/sign-up', rateLimiter({limit: 3, windowMs: 1 * 60 * 1000, blockMs: 15 * 60 * 1000}), validate(signUpDto), AuthService.signUp)
+authRouter.post('/sign-up', rateLimiter({limit: 10, windowMs: 3 * 60 * 1000, blockMs: 15 * 60 * 1000}), validate(signUpDto), AuthService.signUp)
 authRouter.post('/sign-in', rateLimiter({limit: 5, windowMs: 3 * 60 * 1000, blockMs: 5 * 60 * 1000}), validate(signInDto), AuthService.signIn)
 authRouter.post('/verify-otp', rateLimiter({limit: 5, windowMs: 3 * 60 * 1000, blockMs: 5 * 60 * 1000}), validate(verifyOtpDto), AuthService.verifyOtp)
 authRouter.post('/resend-otp', rateLimiter({limit: 5, windowMs: 3 * 60 * 1000, blockMs: 5 * 60 * 1000}), validate(resendOtpDto), AuthService.resendOtp)
