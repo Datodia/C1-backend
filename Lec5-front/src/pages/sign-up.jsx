@@ -4,15 +4,17 @@ import { toast } from 'sonner'
 import { parseApiError } from '@/api/client'
 import { AuthLayout } from '@/components/auth/auth-layout'
 import { FormField } from '@/components/auth/form-field'
+import { OtpForm } from '@/components/auth/otp-form'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/context/auth-context'
 
 export default function SignUpPage() {
-  const { signUp, signIn } = useAuth()
+  const { signUp } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState({ fullName: '', email: '', password: '' })
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const [verifying, setVerifying] = useState(false)
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
@@ -22,10 +24,8 @@ export default function SignUpPage() {
     setErrors({})
     try {
       await signUp(form)
-      // log straight in after registering
-      await signIn({ email: form.email, password: form.password })
       toast.success('Account created')
-      navigate('/', { replace: true })
+      setVerifying(true)
     } catch (err) {
       const { message, fieldErrors } = parseApiError(err)
       setErrors(fieldErrors)
@@ -33,6 +33,29 @@ export default function SignUpPage() {
     } finally {
       setSubmitting(false)
     }
+  }
+
+  if (verifying) {
+    return (
+      <AuthLayout
+        title="Check your email"
+        description={`We sent a 6-digit code to ${form.email}. Enter it to finish creating your account.`}
+        footer={
+          <button type="button" onClick={() => setVerifying(false)}
+            className="font-semibold text-primary underline-offset-4 hover:underline">
+            Use a different email
+          </button>
+        }
+      >
+        <OtpForm
+          email={form.email}
+          onVerified={() => {
+            toast.success('Email verified')
+            navigate('/', { replace: true })
+          }}
+        />
+      </AuthLayout>
+    )
   }
 
   return (

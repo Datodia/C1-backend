@@ -20,6 +20,18 @@ const userSchema = new mongoose.Schema({
         require: true,
         select: false
     },
+    verified: {
+        type: Boolean,
+        default: false
+    },
+    otpCode: {
+        type: String,
+        select: false
+    },
+    otpExpirationDate: {
+        type: Date,
+        select: false
+    },
     posts: {
         type: [mongoose.Schema.Types.ObjectId],
         ref: 'posts',

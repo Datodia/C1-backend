@@ -35,13 +35,21 @@ export function AuthProvider({ children }) {
 
   const signUp = (body) => authApi.signUp(body)
 
+  const verifyOtp = async (body) => {
+    const token = await authApi.verifyOtp(body)
+    setToken(token)
+    await loadUser()
+  }
+
+  const resendOtp = (body) => authApi.resendOtp(body)
+
   const signOut = () => {
     clearToken()
     setUser(null)
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, verifyOtp, resendOtp, signOut }}>
       {children}
     </AuthContext.Provider>
   )

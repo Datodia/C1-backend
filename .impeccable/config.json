@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-19T09:10:54.664Z",
+        "reason": "agent decision: Arial is the web-safe fallback at the end of system font stacks in HTML email templates (Lec5/lib/templates), required for Outlook/Gmail; custom fonts unsupported in email"
+      }
+    ]
+  }
+}
