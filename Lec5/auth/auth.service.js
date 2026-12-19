@@ -16,7 +16,7 @@ const setAndSendOtp = async (user) => {
     await user.save()
 
     const {subject, text, html} = otpEmail({fullName: user.fullName, code, minutes: OTP_MINUTES})
-    return sendEmail(user.email, subject, text, html)
+    sendEmail(user.email, subject, text, html) // fire and forget so sign-up never waits on the mail provider
 }
 
 exports.signUp = async (req, res) => {
